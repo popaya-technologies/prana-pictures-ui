@@ -24,10 +24,6 @@ export default function ContactHero({
 
             <div className="mt-7 h-[2px] w-8 bg-[#e69a2d]" />
 
-            <p className="mt-7 max-w-[390px] text-[16px] leading-7 text-neutral-600">
-              Reach out to explore how we can partner, engage, learn and grow
-              together.
-            </p>
           </div>
         </div>
 

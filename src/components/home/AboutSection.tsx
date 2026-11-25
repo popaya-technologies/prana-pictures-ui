@@ -33,7 +33,7 @@ export default function AboutSection({
               </p>
 
               <p>
-                Across Kolkata and California, our work is rooted in
+                Across Mumbai and Los Angeles, our work is rooted in
                 collaboration, curiosity and craft.
               </p>
 

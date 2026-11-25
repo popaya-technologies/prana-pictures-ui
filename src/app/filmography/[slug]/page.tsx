@@ -61,11 +61,11 @@ export default async function FilmPage({
 
         <FilmOverview film={film} />
 
-        <AwardsStrip />
-
-        <FilmGallery film={film} />
+        <AwardsStrip plain  />
 
         <FilmCredits film={film} />
+        
+        <FilmGallery film={film} />
 
         <FilmWatch film={film} />
 

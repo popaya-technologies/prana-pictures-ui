@@ -11,9 +11,6 @@ export default function NewsHero() {
             the journey.
           </h1>
           <div className="mt-6 h-[2px] w-8 bg-[#e69a2d]" />
-          <p className="mt-6 max-w-[310px] text-[15px] leading-7 text-neutral-600 md:text-base">
-            Festival selections, awards and moments from our films.
-          </p>
         </div>
 
         <div className="relative min-h-[260px] overflow-hidden md:min-h-[360px] lg:h-[390px]">

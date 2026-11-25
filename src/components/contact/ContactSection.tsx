@@ -22,21 +22,10 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[38%_62%] lg:gap-14">
           {/* LEFT INFO PANEL */}
           <div className="rounded-sm bg-[#1b1b1b] px-7 py-9 text-white md:px-9 md:py-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#e69a2d]">
+            <p className="text-2xl font-semibold uppercase tracking-[0.18em] text-[#e69a2d]">
               Get in touch
             </p>
-
-            <h3 className="mt-4 font-[family-name:var(--font-cormorant)] text-[34px] leading-tight font-medium md:text-[40px]">
-              Let&apos;s talk about
-              <br />
-              what&apos;s next.
-            </h3>
-
-            <p className="mt-5 max-w-[330px] text-sm leading-7 text-white/70">
-              Share a little about what you&apos;re working on and we&apos;ll make sure
-              your message reaches the right person.
-            </p>
-
+            
             <div className="mt-9 space-y-7">
               {/* EMAIL */}
               <div className="flex gap-4 border-t border-white/10 pt-6">

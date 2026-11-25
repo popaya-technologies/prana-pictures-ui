@@ -20,7 +20,7 @@ export default function ContactCTA() {
           <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="max-w-[700px] font-[family-name:var(--font-cormorant)] text-[39px] leading-none font-medium tracking-[-0.02em] md:text-[50px]">
-                Let&apos;s make something meaningful.
+                Let&apos;s make something together.
               </h2>
 
               <p className="mt-5 max-w-[600px] text-[15px] leading-7 text-neutral-600 md:text-[16px]">

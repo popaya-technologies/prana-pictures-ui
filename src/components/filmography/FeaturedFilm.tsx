@@ -57,9 +57,9 @@ export default function FeaturedFilm({ film }: FeaturedFilmProps) {
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
                   href={`/filmography/${film.slug}`}
-                  className="group inline-flex min-h-[52px] items-center gap-3 bg-[#e69a2d] px-6 text-sm font-medium text-white transition-colors hover:bg-[#d88b21]"
+                  className="group inline-flex min-h-[52px] items-center gap-3 bg-[#e69a2d] px-6 text-base font-medium text-white transition-colors hover:bg-[#d88b21]"
                 >
-                  View film
+                  Details
                   <ArrowRight
                     size={18}
                     className="transition-transform duration-300 group-hover:translate-x-1"
@@ -71,7 +71,7 @@ export default function FeaturedFilm({ film }: FeaturedFilmProps) {
                     href={film.trailerUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex min-h-[52px] items-center gap-3 px-2 text-sm font-medium text-neutral-800"
+                    className="group inline-flex min-h-[52px] items-center gap-3 px-2 text-lg font-medium text-neutral-800"
                   >
                     Watch trailer
                     <ArrowRight

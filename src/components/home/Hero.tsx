@@ -51,7 +51,7 @@ export default function Hero({ slides }: HeroProps) {
             <div className="mt-6 h-[3px] w-8 bg-[#e69a2d]" />
 
             <p className="mt-7 max-w-[420px] text-[16px] leading-7 text-neutral-600 md:text-[17px]">
-              Across the globe from the US to India.
+              Across the globe from the United States to India.
             </p>
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">

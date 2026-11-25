@@ -1,18 +1,15 @@
 const values = [
   {
-    number: "01",
     title: "Acceptance & Inclusion",
     description:
       "A culture where different voices belong.",
   },
   {
-    number: "02",
     title: "Community",
     description:
       "Thought-provoking conversation and empowerment of the underrepresented.",
   },
   {
-    number: "03",
     title: "Cinema With Purpose",
     description:
       "Work that is exhilarating, enthralling and educational.",
@@ -34,18 +31,15 @@ export default function OurValues() {
         <div className="mt-10 grid grid-cols-1 gap-0 md:grid-cols-3">
           {values.map((value, index) => (
             <div
-              key={value.number}
-              className={`py-8 md:px-10 md:py-4 ${
+              key={index}
+              className={`py-8 md:px-10 md:py-1 ${
                 index !== values.length - 1
                   ? "border-b border-neutral-200 md:border-r md:border-b-0"
                   : ""
               } ${index === 0 ? "md:pl-0" : ""}`}
             >
-              <div className="font-[family-name:var(--font-cormorant)] text-[48px] leading-none text-[#e69a2d]">
-                {value.number}
-              </div>
 
-              <h3 className="mt-6 text-[13px] font-semibold tracking-[0.12em] uppercase">
+              <h3 className="mt-6 text-[16px] font-semibold tracking-[0.12em] uppercase text-[#e69a2d]">
                 {value.title}
               </h3>
 

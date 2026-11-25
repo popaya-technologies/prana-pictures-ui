@@ -127,7 +127,7 @@ export default function FilmHero({ film }: Props) {
                 <Play size={17} fill="currentColor" />
               </span>
 
-              <span className="text-sm font-medium">
+              <span className="text-xl font-medium">
                 Watch trailer
               </span>
             </button>
