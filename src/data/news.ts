@@ -1,4 +1,4 @@
-export type NewsCategory = "film" | "festival" | "award";
+export type NewsCategory = "festival" | "award" | "press";
 
 export type NewsStory = {
   slug: string;
@@ -23,16 +23,6 @@ export const newsStories: NewsStory[] = [
     image: "/images/filmography/bobby/stills/still-1.jpg",
     imageAlt: "A still from Bobby",
     quote: "Audience Poll — Best Short Film",
-  },
-  {
-    slug: "bobby-ends-2021-high-note",
-    title: "Bobby ends 2021 on a high note",
-    category: "film",
-    categoryLabel: "Film",
-    excerpt: "A year of screenings brought Bobby to new audiences and conversations.",
-    image: "/images/filmography/bobby/stills/still-2.jpg",
-    imageAlt: "A still from Bobby",
-    quote: "Independent stories find their audience one screening at a time.",
   },
   {
     slug: "bobby-wins-hearts-in-kolkata",
@@ -73,16 +63,6 @@ export const newsStories: NewsStory[] = [
     image: "/images/filmography/bobby/stills/still-3.jpg",
     imageAlt: "A still from Bobby",
     quote: "A story travels each time someone sees themselves in it.",
-  },
-  {
-    slug: "inside-the-making-of-bobby",
-    title: "Inside the making of Bobby",
-    category: "film",
-    categoryLabel: "Film",
-    excerpt: "A closer look at the people and moments behind the film.",
-    image: "/images/filmography/bobby/bts/bts-1.jpg",
-    imageAlt: "Behind the scenes of Bobby",
-    quote: "The work behind the frame is part of every story.",
   },
   {
     slug: "a-kolkata-audience-finds-its-story",

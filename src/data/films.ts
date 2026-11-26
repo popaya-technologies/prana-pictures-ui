@@ -13,6 +13,7 @@ export type FilmGallery = {
 
 export type Film = {
   slug: string;
+  isFeatured: boolean;
   title: string;
   year: string;
   type: string;
@@ -44,6 +45,7 @@ export type Film = {
 export const films: Film[] = [
   {
     slug: "bobby",
+    isFeatured: false,
     title: "Bobby",
     year: "2022",
     type: "Short / Drama",
@@ -132,6 +134,7 @@ export const films: Film[] = [
 
   {
     slug: "choices",
+    isFeatured: false,
     title: "Choices",
     year: "2020",
     type: "Short / Drama",
@@ -206,6 +209,7 @@ export const films: Film[] = [
 
   {
     slug: "arrangement",
+    isFeatured: false,
     title: "Arrangement",
     year: "2019",
     type: "Short / Drama",
@@ -280,6 +284,7 @@ export const films: Film[] = [
   },
   {
     slug: "chances",
+    isFeatured: false,
     title: "Chances",
     year: "2018",
     type: "Short / Drama",
@@ -312,6 +317,7 @@ export const films: Film[] = [
   },
   {
     slug: "hiraeth",
+    isFeatured: false,
     title: "Hiraeth",
     year: "2020",
     type: "Series / Drama",
@@ -346,6 +352,7 @@ export const films: Film[] = [
   },
   {
     slug: "not-tonight",
+    isFeatured: false,
     title: "Not Tonight",
     year: "2024",
     type: "Feature / Drama",

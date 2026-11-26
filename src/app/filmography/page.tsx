@@ -9,7 +9,6 @@ import {
   mapPublicFilmToDisplayFilm,
   type PublicFilm,
 } from "@/lib/api/films";
-import { getFilmBySlug } from "@/data/films";
 
 export const dynamic = "force-dynamic";
 
@@ -24,14 +23,13 @@ export default async function FilmographyPage() {
     console.error("Unable to load films:", error);
   }
 
-  const featuredApiFilm =
-    films.find((film) => film.slug === "bobby") ?? films[0];
-  // The built-in copy is only used when the API is unreachable.
+  const featuredApiFilm = films.find((film) => film.isFeatured);
+
   const featuredFilm = featuredApiFilm
     ? mapPublicFilmToDisplayFilm(featuredApiFilm)
-    : loadFailed
-      ? getFilmBySlug("bobby")
-      : undefined;
+    : undefined;
+
+  const gridFilms = films.filter((film) => !film.isFeatured);
 
   return (
     <>
@@ -40,7 +38,7 @@ export default async function FilmographyPage() {
       <main>
         <FilmographyHero />
         {featuredFilm && <FeaturedFilm film={featuredFilm} />}
-        <FilmographyGrid films={films} loadFailed={loadFailed} />
+        <FilmographyGrid films={gridFilms} loadFailed={loadFailed} />
         <FilmographyCTA />
       </main>
 

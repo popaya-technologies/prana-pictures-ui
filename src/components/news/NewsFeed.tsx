@@ -11,9 +11,9 @@ type Filter = "all" | NewsCategory;
 
 const filters: { label: string; value: Filter }[] = [
   { label: "All", value: "all" },
-  { label: "Films", value: "film" },
   { label: "Festivals", value: "festival" },
   { label: "Awards", value: "award" },
+  { label: "Press", value: "press" },
 ];
 
 const initialCount = 6;

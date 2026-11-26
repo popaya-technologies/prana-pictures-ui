@@ -9,7 +9,7 @@ export type PublicNewsItem = {
   url?: string;
   description?: string;
   // Tab on the News page, chosen in the admin panel.
-  category?: NewsCategory;
+  category: NewsCategory;
   // Image uploaded in the admin panel (full public URL).
   image?: {
     url: string;
@@ -20,9 +20,9 @@ export type PublicNewsItem = {
 };
 
 const categoryLabels: Record<NewsCategory, string> = {
-  film: "Film",
   festival: "Festival",
   award: "Award",
+  press: "Press",
 };
 
 type NewsResponse = {
@@ -61,10 +61,9 @@ export function mapPublicNewsToStories(
   return items.map((item) => {
     const excerpt =
       item.description?.trim() || "Latest news from Prana Pictures.";
-    const category: NewsCategory =
-      item.category && item.category in categoryLabels
-        ? item.category
-        : "film";
+    
+
+    const category = item.category as NewsCategory;
 
     return {
       slug: `news-${item._id}`,

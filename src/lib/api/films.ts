@@ -21,6 +21,7 @@ export type ApiFilmGallery = {
 
 export type PublicFilm = {
   _id: string;
+  isFeatured: boolean;
   title: string;
   slug: string;
   descriptionHtml: string;
@@ -141,6 +142,7 @@ export function mapPublicFilmToDisplayFilm(film: PublicFilm): Film {
 
   return {
     slug: film.slug,
+    isFeatured: film.isFeatured,
     title: film.title,
     year,
     type: film.genres.join(" / "),
