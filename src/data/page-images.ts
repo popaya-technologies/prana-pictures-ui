@@ -10,33 +10,41 @@ export type SiteImage = {
   className?: string;
 };
 
-export const CONTENT_PLACEHOLDER_IMAGE = "/images/news/placeholder.jpg";
+export const PLACEHOLDER_IMAGES = {
+  home: "/images/home/placeholder.png",
+  about: "/images/about/placeholder.png",
+  contact: "/images/contact/placeholder.png",
+  films: "/images/films/placeholder.png",
+  filmPoster: "/images/films/poster-placeholder.png",
+  news: "/images/news/placeholder.jpg",
+  sitemap: "/images/sitemap/placeholder.png",
+} as const;
 
-const placeholder = (alt: string): SiteImage => ({
-  src: CONTENT_PLACEHOLDER_IMAGE,
+const placeholder = (src: string, alt: string): SiteImage => ({
+  src,
   alt,
 });
 
 export const defaultPageImages = {
   home: {
-    heroSlides: [placeholder("No home hero image has been uploaded")] as SiteImage[],
-    about: placeholder("No home about image has been uploaded"),
+    heroSlides: [placeholder(PLACEHOLDER_IMAGES.home, "No home hero image has been uploaded")] as SiteImage[],
+    about: placeholder(PLACEHOLDER_IMAGES.home, "No home about image has been uploaded"),
   },
   about: {
-    heroMain: placeholder("No main about hero image has been uploaded"),
-    heroLeft: placeholder("No left about hero image has been uploaded"),
-    heroRight: placeholder("No right about hero image has been uploaded"),
-    cta: placeholder("No about contact image has been uploaded"),
+    heroMain: placeholder(PLACEHOLDER_IMAGES.about, "No main about hero image has been uploaded"),
+    heroLeft: placeholder(PLACEHOLDER_IMAGES.about, "No left about hero image has been uploaded"),
+    heroRight: placeholder(PLACEHOLDER_IMAGES.about, "No right about hero image has been uploaded"),
+    cta: placeholder(PLACEHOLDER_IMAGES.about, "No about contact image has been uploaded"),
   },
   contact: {
-    hero: placeholder("No contact hero image has been uploaded"),
-    story: placeholder("No contact story image has been uploaded"),
+    hero: placeholder(PLACEHOLDER_IMAGES.contact, "No contact hero image has been uploaded"),
+    story: placeholder(PLACEHOLDER_IMAGES.contact, "No contact story image has been uploaded"),
   },
   filmography: {
-    hero: placeholder("No filmography hero image has been uploaded"),
+    hero: placeholder(PLACEHOLDER_IMAGES.films, "No filmography hero image has been uploaded"),
   },
   news: {
-    hero: placeholder("No news hero image has been uploaded"),
+    hero: placeholder(PLACEHOLDER_IMAGES.news, "No news hero image has been uploaded"),
   },
 };
 

@@ -1,6 +1,6 @@
 import { type NewsCategory, type NewsStory } from "@/data/news";
 
-// Shown for stories without an uploaded image (same look as the film placeholder).
+// Shown for stories without an uploaded image.
 export const NEWS_PLACEHOLDER_IMAGE = "/images/news/placeholder.jpg";
 
 export type PublicNewsItem = {

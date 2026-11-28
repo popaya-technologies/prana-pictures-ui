@@ -32,8 +32,8 @@ function toFilmCard(film: PublicFilm): FilmCard {
     year,
     type: film.genres.join(", "),
     duration: `${film.runtimeMinutes} min`,
-    // Portrait cards: poster first, then the hero image.
-    image: film.poster?.url ?? film.heroImage?.url ?? null,
+    // Work cards are portrait: never substitute the landscape hero image.
+    image: film.poster?.url ?? null,
     href: `/filmography/${film.slug}`,
   };
 }
@@ -93,7 +93,7 @@ export default function SelectedFilms({
                     sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                   />
                 ) : (
-                  <FilmImagePlaceholder title={film.title} />
+                  <FilmImagePlaceholder title={film.title} variant="poster" />
                 )}
               </div>
 

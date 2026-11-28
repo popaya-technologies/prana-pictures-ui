@@ -66,11 +66,9 @@ function createFilmCard(film: PublicFilm): FilmCard {
     year,
     type: film.genres.join(" / "),
     duration: `${film.runtimeMinutes} min`,
-    // Landscape cards: hero image first, then the poster.
-    image: film.heroImage?.url ?? film.poster?.url ?? null,
-    imageAlt:
-      (film.heroImage?.url ? film.heroImage.alt : film.poster?.alt) ||
-      `${film.title} film still`,
+    // Landscape cards use only the hero image; posters are independent.
+    image: film.heroImage?.url ?? null,
+    imageAlt: film.heroImage?.alt || `${film.title} film still`,
     href: `/filmography/${film.slug}`,
     categories: getCategories(film.genres),
   };

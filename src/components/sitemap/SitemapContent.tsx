@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+
+import { PLACEHOLDER_IMAGES } from "@/data/page-images";
 import { ArrowRight } from "lucide-react";
 import type { PublicFilm } from "@/lib/api/films";
 
@@ -86,8 +88,8 @@ export default function SitemapContent({ films = [] }: SitemapContentProps) {
 
           <div className="relative min-h-[260px] overflow-hidden md:min-h-[340px] lg:min-h-[420px]">
             <Image
-              src="/images/news/placeholder.jpg"
-              alt="A scene from a Prana Pictures film"
+              src={PLACEHOLDER_IMAGES.sitemap}
+              alt="Prana Pictures sitemap"
               fill
               priority
               className="object-cover object-[center_42%]"

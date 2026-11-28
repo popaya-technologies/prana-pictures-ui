@@ -147,8 +147,8 @@ export function mapPublicFilmToDisplayFilm(film: PublicFilm): Film {
     year,
     type: film.genres.join(" / "),
     duration: `${film.runtimeMinutes} min`,
-    // Landscape spots: hero image first, then the poster.
-    heroImage: film.heroImage?.url ?? film.poster?.url ?? null,
+    // Hero images and posters are independent; never substitute one for the other.
+    heroImage: film.heroImage?.url ?? null,
     tagline: film.shortDescription || film.title,
     synopsis: film.shortDescription ?? "",
     synopsisHtml: film.descriptionHtml,
