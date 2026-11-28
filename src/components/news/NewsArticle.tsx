@@ -2,14 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 import NewsActions from "@/components/news/NewsActions";
-import { newsStories, type NewsStory } from "@/data/news";
+import type { NewsStory } from "@/data/news";
 
 type Props = {
   story: NewsStory;
   stories?: NewsStory[];
 };
 
-export default function NewsArticle({ story, stories = newsStories }: Props) {
+export default function NewsArticle({ story, stories = [] }: Props) {
   const relatedStories = stories
     .filter((item) => item.slug !== story.slug)
     .slice(0, 3);

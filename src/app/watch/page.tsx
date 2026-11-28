@@ -4,7 +4,7 @@ import { Play } from "lucide-react";
 
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import { films as fallbackFilms } from "@/data/films";
+import type { Film } from "@/data/films";
 import FilmImagePlaceholder from "@/components/films/FilmImagePlaceholder";
 import {
   getPublicFilms,
@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 
 export default async function WatchPage() {
   // The built-in list is only used when the API is unreachable.
-  let films = fallbackFilms;
+  let films: Film[] = [];
 
   try {
     const apiFilms = await getPublicFilms();

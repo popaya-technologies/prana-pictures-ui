@@ -86,7 +86,7 @@ export default function SitemapContent({ films = [] }: SitemapContentProps) {
 
           <div className="relative min-h-[260px] overflow-hidden md:min-h-[340px] lg:min-h-[420px]">
             <Image
-              src="/images/filmography/hero.jpg"
+              src="/images/news/placeholder.jpg"
               alt="A scene from a Prana Pictures film"
               fill
               priority

@@ -7,16 +7,6 @@ type OurTeamProps = {
 };
 
 // Shown only when the team API is unavailable or returns no members.
-const fallbackMember: PublicTeamMember = {
-  _id: "ajit-fallback",
-  name: "Ajit Mukundan",
-  designation: "Managing Partner",
-  shortBio:
-    "A successful businessman passionate about the arts, focused on connecting stories with their intended audiences.",
-  sortOrder: 1,
-  image: { url: "/images/about/ajit.jpg" },
-};
-
 function initials(name: string) {
   return name
     .split(/\s+/)
@@ -28,7 +18,7 @@ function initials(name: string) {
 
 export default function OurTeam({ members = [] }: OurTeamProps) {
   // Every enabled member, in the display order set in the admin panel.
-  const team = members.length > 0 ? members : [fallbackMember];
+  if (members.length === 0) return null;
 
   return (
     <section className="bg-[#f7f5f0] py-14 md:py-16 lg:py-20">
@@ -42,7 +32,7 @@ export default function OurTeam({ members = [] }: OurTeamProps) {
         </div>
 
         <div className="flex flex-col gap-16 md:gap-20">
-          {team.map((member, index) => {
+          {members.map((member, index) => {
             // Alternate photo left / right on large screens.
             const mirrored = index % 2 === 1;
 

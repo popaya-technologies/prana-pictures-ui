@@ -15,33 +15,6 @@ type FilmCard = {
   href: string;
 };
 
-const fallbackFilms: FilmCard[] = [
-  {
-    title: "Bobby",
-    year: "2022",
-    type: "Short, Drama",
-    duration: "21 min",
-    image: "/images/posters/bobby.jpg",
-    href: "/filmography/bobby",
-  },
-  {
-    title: "Choices",
-    year: "2020",
-    type: "Short, Drama",
-    duration: "20 min",
-    image: "/images/posters/choices.jpg",
-    href: "/filmography/choices",
-  },
-  {
-    title: "Arrangement",
-    year: "2019",
-    type: "Short, Drama",
-    duration: "24 min",
-    image: "/images/posters/arrangement.png",
-    href: "/filmography/arrangement",
-  },
-];
-
 type SelectedFilmsProps = {
   films?: PublicFilm[];
   // True when the films API couldn't be reached: show the built-in cards.
@@ -71,7 +44,7 @@ export default function SelectedFilms({
 }: SelectedFilmsProps) {
   // Built-in cards only when the API is unreachable, not when it simply
   // has no enabled films.
-  const filmCards = loadFailed ? fallbackFilms : films.map(toFilmCard);
+  const filmCards = films.map(toFilmCard);
 
   if (filmCards.length === 0) {
     return null;
