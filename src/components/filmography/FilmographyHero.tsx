@@ -1,6 +1,7 @@
 import Image from "next/image";
+import type { SiteImage } from "@/data/page-images";
 
-export default function FilmographyHero() {
+export default function FilmographyHero({ image }: { image: SiteImage }) {
   return (
     <section className="bg-white pt-8 pb-12 md:pt-8 md:pb-14">
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-5 md:px-8 lg:grid-cols-[32%_68%] lg:items-center">
@@ -24,11 +25,11 @@ export default function FilmographyHero() {
         <div className="relative min-h-[320px] md:min-h-[420px] lg:min-h-[460px]">
           <div className="absolute inset-3 overflow-hidden">
             <Image
-              src="/images/filmography/hero-cropped.jpg"
-              alt="Prana Pictures filmography"
+              src={image.src}
+              alt={image.alt}
               fill
               priority
-              className="object-cover object-center"
+              className={`object-cover ${image.className ?? "object-center"}`}
               sizes="(max-width: 1024px) 100vw, 68vw"
             />
           </div>

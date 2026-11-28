@@ -1,6 +1,7 @@
 import Image from "next/image";
+import type { SiteImage } from "@/data/page-images";
 
-export default function NewsHero() {
+export default function NewsHero({ image }: { image: SiteImage }) {
   return (
     <section className="bg-white py-10 md:py-14 lg:py-0">
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 px-5 md:px-8 lg:min-h-[440px] lg:grid-cols-[32%_68%] lg:items-center lg:gap-0 lg:px-0">
@@ -15,11 +16,11 @@ export default function NewsHero() {
 
         <div className="relative min-h-[260px] overflow-hidden md:min-h-[360px] lg:h-[390px]">
           <Image
-            src="/images/filmography/bobby/events/event-1.jpg"
-            alt="The Bobby team at a screening event"
+            src={image.src}
+            alt={image.alt}
             fill
             priority
-            className="object-cover object-[center_42%]"
+            className={`object-cover ${image.className ?? "object-center"}`}
             sizes="(max-width: 1024px) 100vw, 68vw"
           />
         </div>

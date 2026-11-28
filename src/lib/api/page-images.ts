@@ -16,6 +16,8 @@ type PageImagesResponse = {
     home?: { heroSlides?: ApiImage[]; about?: ApiImage };
     about?: Record<"heroMain" | "heroLeft" | "heroRight" | "cta", ApiImage>;
     contact?: Record<"hero" | "story", ApiImage>;
+    filmography?: Record<"hero", ApiImage>;
+    news?: Record<"hero", ApiImage>;
   };
 };
 
@@ -85,6 +87,12 @@ export async function getPageImages(): Promise<PageImages> {
       contact: {
         hero: resolve(data?.contact?.hero, defaults.contact.hero),
         story: resolve(data?.contact?.story, defaults.contact.story),
+      },
+      filmography: {
+        hero: resolve(data?.filmography?.hero, defaults.filmography.hero),
+      },
+      news: {
+        hero: resolve(data?.news?.hero, defaults.news.hero),
       },
     };
   } catch (error) {

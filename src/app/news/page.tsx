@@ -9,6 +9,7 @@ import {
   getPublicNews,
   mapPublicNewsToStories,
 } from "@/lib/api/news";
+import { getPageImages } from "@/lib/api/page-images";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,7 @@ export default async function NewsPage() {
   // The sample stories in src/data/news.ts are only used when the API is
   // unreachable. If the API simply has no enabled news, none are shown.
   let stories = newsStories;
+  const pageImagesPromise = getPageImages();
 
   try {
     const apiNews = await getPublicNews();
@@ -23,12 +25,13 @@ export default async function NewsPage() {
   } catch (error) {
     console.error("Unable to load news:", error);
   }
+  const pageImages = await pageImagesPromise;
 
   return (
     <>
       <Header />
       <main>
-        <NewsHero />
+        <NewsHero image={pageImages.news.hero} />
         {stories[0] && <FeaturedNews story={stories[0]} />}
         <NewsFeed stories={stories} />
         <NewsCTA />

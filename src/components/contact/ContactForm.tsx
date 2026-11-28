@@ -4,54 +4,75 @@ import { FormEvent, useState, useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { ArrowRight } from "lucide-react";
 
+const fieldLimits = {
+  name: 50,
+  email: 50,
+  phone: 15,
+  subject: 200,
+  message: 500,
+};
+
+type ContactResponse = {
+  success?: boolean;
+  message?: string;
+  errors?: { field: string; message: string }[];
+};
+
 export default function ContactForm() {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  const formElement = event.currentTarget;
+    event.preventDefault();
+    const formElement = event.currentTarget;
 
-  if (!captchaToken) {
-    setMessage("Please complete the CAPTCHA before submitting.");
-    return;
+    if (!captchaToken) {
+      setMessage("Please complete the CAPTCHA before submitting.");
+      return;
+    }
+
+    const form = new FormData(formElement);
+    const fields = Object.fromEntries(
+      Object.keys(fieldLimits).map((field) => [field, String(form.get(field) ?? "").trim()]),
+    );
+    const emptyField = Object.keys(fieldLimits).find((field) => !fields[field]);
+    if (emptyField) {
+      setMessage(`Please enter a value for ${emptyField}.`);
+      return;
+    }
+
+    const apiUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/+$/, "");
+    setMessage("");
+
+    try {
+      const response = await fetch(`${apiUrl}/api/v1/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...fields, recaptchaToken: captchaToken }),
+      });
+      const result: ContactResponse | null = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        const issue = result?.errors?.[0];
+        setMessage(issue ? `${issue.field}: ${issue.message}` : result?.message || "Unable to send your message.");
+        return;
+      }
+
+      if (!result?.success) {
+        setMessage("Could not confirm that your message was sent.");
+        return;
+      }
+
+      formElement.reset();
+      setMessage(result.message || "Your message was sent.");
+    } catch {
+      setMessage("Could not reach the contact service. Please try again.");
+    } finally {
+      recaptchaRef.current?.reset();
+      setCaptchaToken(null);
+    }
   }
-
-  const form = new FormData(formElement);
-
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/v1/contact`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: form.get("name"),
-        email: form.get("email"),
-        phone: form.get("phone"),
-        subject: form.get("subject"),
-        message: form.get("message"),
-        recaptchaToken: captchaToken,
-      }),
-    },
-  );
-
-  const result = await response.json();
-
-  if (!response.ok) {
-    recaptchaRef.current?.reset();
-    setCaptchaToken(null);
-    setMessage(result.message || "Unable to send your message.");
-    return;
-  }
-
-  formElement.reset();
-  recaptchaRef.current?.reset();
-  setCaptchaToken(null);
-  setMessage(result.message);
-}
 
   const inputClass =
     "min-h-[52px] w-full border border-neutral-300 bg-white px-4 text-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-[#e69a2d]";
@@ -71,6 +92,7 @@ export default function ContactForm() {
           <input
             id="name"
             name="name"
+            maxLength={fieldLimits.name}
             type="text"
             required
             placeholder="Your name"
@@ -89,6 +111,7 @@ export default function ContactForm() {
           <input
             id="email"
             name="email"
+            maxLength={fieldLimits.email}
             type="email"
             required
             placeholder="you@example.com"
@@ -110,6 +133,7 @@ export default function ContactForm() {
           <input
             id="phone"
             name="phone"
+            maxLength={fieldLimits.phone}
             type="tel"
             required
             placeholder="Your phone number"
@@ -128,6 +152,7 @@ export default function ContactForm() {
           <input
             id="subject"
             name="subject"
+            maxLength={fieldLimits.subject}
             type="text"
             required
             placeholder="Project, partnership, press..."
@@ -148,6 +173,7 @@ export default function ContactForm() {
         <textarea
           id="message"
           name="message"
+          maxLength={fieldLimits.message}
           required
           rows={6}
           placeholder="Tell us about your idea, project, or inquiry..."
@@ -173,7 +199,7 @@ export default function ContactForm() {
 
       {/* STATUS */}
       {message && (
-        <p className="mt-4 text-sm text-neutral-600">
+        <p role="status" className="mt-4 text-sm text-neutral-600">
           {message}
         </p>
       )}

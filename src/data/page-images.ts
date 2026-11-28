@@ -45,6 +45,19 @@ export const defaultPageImages = {
     hero: { src: "/images/home/hero.jpg", alt: "A still from Bobby" } as SiteImage,
     story: { src: "/images/contact/story.jpg", alt: "A still from Choices" } as SiteImage,
   },
+  filmography: {
+    hero: {
+      src: "/images/filmography/hero-cropped.jpg",
+      alt: "Prana Pictures filmography",
+    } as SiteImage,
+  },
+  news: {
+    hero: {
+      src: "/images/filmography/bobby/events/event-1.jpg",
+      alt: "The Bobby team at a screening event",
+      className: "object-[center_42%]",
+    } as SiteImage,
+  },
 };
 
 export type PageImages = typeof defaultPageImages;

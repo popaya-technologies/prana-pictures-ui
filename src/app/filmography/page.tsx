@@ -9,12 +9,14 @@ import {
   mapPublicFilmToDisplayFilm,
   type PublicFilm,
 } from "@/lib/api/films";
+import { getPageImages } from "@/lib/api/page-images";
 
 export const dynamic = "force-dynamic";
 
 export default async function FilmographyPage() {
   let films: PublicFilm[] = [];
   let loadFailed = false;
+  const pageImagesPromise = getPageImages();
 
   try {
     films = await getPublicFilms();
@@ -30,13 +32,14 @@ export default async function FilmographyPage() {
     : undefined;
 
   const gridFilms = films.filter((film) => !film.isFeatured);
+  const pageImages = await pageImagesPromise;
 
   return (
     <>
       <Header />
 
       <main>
-        <FilmographyHero />
+        <FilmographyHero image={pageImages.filmography.hero} />
         {featuredFilm && <FeaturedFilm film={featuredFilm} />}
         <FilmographyGrid films={gridFilms} loadFailed={loadFailed} />
         <FilmographyCTA />
