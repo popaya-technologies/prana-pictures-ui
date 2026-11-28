@@ -13,9 +13,7 @@ export default function WhoWeAre({ information }: WhoWeAreProps) {
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-5 md:px-8 lg:grid-cols-[28%_36%_36%] lg:gap-0">
         <div className="lg:pr-12">
           <h2 className="font-[family-name:var(--font-cormorant)] text-[54px] leading-[0.9] font-medium tracking-[-0.03em] md:text-[66px]">
-            Who
-            <br />
-            We Are
+            {information?.title || "Who We Are"}
           </h2>
 
           <div className="mt-6 h-[2px] w-10 bg-[#e69a2d]" />
@@ -39,11 +37,17 @@ export default function WhoWeAre({ information }: WhoWeAreProps) {
         </div>
 
         <div className="lg:px-10">
-          <p className="max-w-[360px] text-[16px] leading-7 text-neutral-700">
-            We connect distinctive content with audiences in South Asia and
-            across the globe through curation, outreach and meaningful
-            storytelling that resonates.
-          </p>
+          {information?.secondaryDescriptionHtml ? (
+            <div
+              className="max-w-[360px] space-y-4 text-[16px] leading-7 text-neutral-700"
+              dangerouslySetInnerHTML={{ __html: information.secondaryDescriptionHtml }}
+            />
+          ) : (
+            <p className="max-w-[360px] text-[16px] leading-7 text-neutral-700">
+              We connect distinctive content with audiences in South Asia and across the globe through curation,
+              outreach and meaningful storytelling that resonates.
+            </p>
+          )}
         </div>
       </div>
     </section>

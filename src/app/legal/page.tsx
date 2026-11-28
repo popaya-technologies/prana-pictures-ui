@@ -46,7 +46,7 @@ export default async function LegalPage() {
       <Header />
       <main>
         <PolicyPage
-          title="Privacy Policy"
+          title={information?.title || "Privacy Policy"}
           intro="Please read this privacy statement before using this website or sharing personal information with Prana Pictures."
           sections={sections}
           page="legal"

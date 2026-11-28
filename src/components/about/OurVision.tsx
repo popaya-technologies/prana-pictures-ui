@@ -20,7 +20,7 @@ export default function OurVision({ information }: OurVisionProps) {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[34%_66%] lg:items-center lg:gap-0">
           <div className="lg:pr-14">
             <h2 className="font-[family-name:var(--font-cormorant)] text-[44px] leading-none font-medium md:text-[50px] lg:text-[56px]">
-              Our Vision
+              {information?.title || "Our Vision"}
             </h2>
 
             <div className="mt-5 h-[2px] w-10 bg-[#e69a2d]" />

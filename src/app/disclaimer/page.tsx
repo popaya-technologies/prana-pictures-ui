@@ -46,7 +46,7 @@ export default async function DisclaimerPage() {
       <Header />
       <main>
         <PolicyPage
-          title="Disclaimer"
+          title={information?.title || "Disclaimer"}
           intro="Please review the limitations and restrictions that apply when using this website and related Prana Pictures sites."
           sections={sections}
           page="disclaimer"

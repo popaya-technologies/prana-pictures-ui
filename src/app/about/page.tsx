@@ -1,63 +1,39 @@
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-
-
-import AboutHero from "@/components/about/AboutHero";
-import WhoWeAre from "@/components/about/WhoWeAre";
-import OurVision from "@/components/about/OurVision";
-import OurValues from "@/components/about/OurValues";
-import OurTeam from "@/components/about/OurTeam";
 import AboutCTA from "@/components/about/AboutCTA";
-import { getPublicInformationBySlug } from "@/lib/api/information";
-import { getPublicTeamMembers } from "@/lib/api/team";
+import AboutHero from "@/components/about/AboutHero";
+import AdditionalInformation from "@/components/about/AdditionalInformation";
+import OurTeam from "@/components/about/OurTeam";
+import OurValues from "@/components/about/OurValues";
+import OurVision from "@/components/about/OurVision";
+import WhoWeAre from "@/components/about/WhoWeAre";
+import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
+import { getPublicInformationList } from "@/lib/api/information";
 import { getPageImages } from "@/lib/api/page-images";
+import { getPublicTeamMembers } from "@/lib/api/team";
 
 export const dynamic = "force-dynamic";
 
-export default async function AboutPage() {
-  // Starts in parallel with the requests below; never throws.
-  const pageImagesPromise = getPageImages();
+const NON_ABOUT_SLUGS = new Set(["privacy-policy", "disclaimer"]);
 
-  const [informationResult, visionResult, teamResult] =
-    await Promise.allSettled([
-    getPublicInformationBySlug("about-us-who-we-are"),
-    getPublicInformationBySlug("vision"),
+export default async function AboutPage() {
+  const pageImagesPromise = getPageImages();
+  const [informationResult, teamResult] = await Promise.allSettled([
+    getPublicInformationList(),
     getPublicTeamMembers(),
   ]);
 
-  const whoWeAre =
+  const informationPages =
     informationResult.status === "fulfilled"
-      ? informationResult.value
+      ? informationResult.value.filter((page) => !NON_ABOUT_SLUGS.has(page.slug))
       : null;
-  const teamMembers =
-    teamResult.status === "fulfilled" ? teamResult.value : [];
-  const vision =
-    visionResult.status === "fulfilled" ? visionResult.value : null;
-
-  // A page that is disabled (or deleted) in the admin panel comes back as
-  // null (404): hide that section. If the API itself fails, keep showing the
-  // built-in text so an outage doesn't leave gaps in the page.
-  const showWhoWeAre = !(
-    informationResult.status === "fulfilled" && informationResult.value === null
-  );
-  const showVision = !(
-    visionResult.status === "fulfilled" && visionResult.value === null
-  );
+  const teamMembers = teamResult.status === "fulfilled" ? teamResult.value : [];
   const pageImages = await pageImagesPromise;
 
   if (informationResult.status === "rejected") {
-    console.error(
-      "Unable to load Who We Are information:",
-      informationResult.reason,
-    );
+    console.error("Unable to load About information:", informationResult.reason);
   }
-
   if (teamResult.status === "rejected") {
     console.error("Unable to load team members:", teamResult.reason);
-  }
-
-  if (visionResult.status === "rejected") {
-    console.error("Unable to load Vision:", visionResult.reason);
   }
 
   return (
@@ -66,8 +42,24 @@ export default async function AboutPage() {
 
       <main>
         <AboutHero images={pageImages.about} />
-        {showWhoWeAre && <WhoWeAre information={whoWeAre} />}
-        {showVision && <OurVision information={vision} />}
+
+        {informationPages === null ? (
+          <>
+            <WhoWeAre />
+            <OurVision />
+          </>
+        ) : (
+          informationPages.map((page) => {
+            if (page.slug === "about-us-who-we-are") {
+              return <WhoWeAre key={page._id} information={page} />;
+            }
+            if (page.slug === "vision") {
+              return <OurVision key={page._id} information={page} />;
+            }
+            return <AdditionalInformation key={page._id} pages={[page]} />;
+          })
+        )}
+
         <OurValues />
         <OurTeam members={teamMembers} />
         <AboutCTA image={pageImages.about.cta} />
