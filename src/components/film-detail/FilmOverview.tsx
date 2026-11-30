@@ -16,7 +16,7 @@ export default function FilmOverview({ film }: Props) {
 
   return (
     <section className="bg-white py-14 md:py-16">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-5 md:px-8 lg:grid-cols-[45%_55%]">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-8  px-5 md:px-8 lg:grid-cols-[45%_55%]">
         {/* LEFT */}
         <div className="lg:border-r lg:border-neutral-200 lg:pr-14">
           <h2 className="font-[family-name:var(--font-cormorant)] text-[40px] font-medium leading-none md:text-[46px]">

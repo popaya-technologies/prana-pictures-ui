@@ -31,7 +31,7 @@ export default function FilmGallery({ film }: Props) {
   const media = film.gallery[activeTab];
 
   return (
-    <section className="bg-white py-14 md:py-16">
+    <section className="bg-white pb-14 md:pb-16">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
         {/* HEADING */}
         <div className="mb-7">

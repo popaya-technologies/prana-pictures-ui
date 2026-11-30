@@ -19,10 +19,10 @@ export default function ContactSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[38%_62%] lg:gap-14">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[38%_62%]">
           {/* LEFT INFO PANEL */}
           <div className="rounded-sm bg-[#1b1b1b] px-7 py-9 text-white md:px-9 md:py-10">
-            <p className="text-2xl font-semibold uppercase tracking-[0.18em] text-[#e69a2d]">
+            <p className="text-base md:text-2xl font-semibold uppercase tracking-[0.18em] text-[#e69a2d]">
               Get in touch
             </p>
             

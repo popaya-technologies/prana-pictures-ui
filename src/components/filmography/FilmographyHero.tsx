@@ -4,7 +4,7 @@ import type { SiteImage } from "@/data/page-images";
 export default function FilmographyHero({ image }: { image: SiteImage }) {
   return (
     <section className="bg-white pt-8 pb-12 md:pt-8 md:pb-14">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-5 md:px-8 lg:grid-cols-[32%_68%] lg:items-center">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-7 px-5 md:px-8 lg:grid-cols-[32%_68%] lg:items-center">
         {/* LEFT */}
         <div>
           <h1 className="font-[family-name:var(--font-cormorant)] text-[56px] leading-[0.95] font-medium tracking-[-0.03em] md:text-[68px]">

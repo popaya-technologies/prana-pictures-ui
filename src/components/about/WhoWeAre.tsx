@@ -37,16 +37,11 @@ export default function WhoWeAre({ information }: WhoWeAreProps) {
         </div>
 
         <div className="lg:px-10">
-          {information?.secondaryDescriptionHtml ? (
+          {information?.secondaryDescriptionHtml && (
             <div
               className="max-w-[360px] space-y-4 text-[16px] leading-7 text-neutral-700"
               dangerouslySetInnerHTML={{ __html: information.secondaryDescriptionHtml }}
             />
-          ) : (
-            <p className="max-w-[360px] text-[16px] leading-7 text-neutral-700">
-              We connect distinctive content with audiences in South Asia and across the globe through curation,
-              outreach and meaningful storytelling that resonates.
-            </p>
           )}
         </div>
       </div>

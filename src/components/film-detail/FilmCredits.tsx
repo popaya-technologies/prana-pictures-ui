@@ -6,9 +6,6 @@ type Props = {
 
 export default function FilmCredits({ film }: Props) {
   const castCredit = ["Cast", film.cast];
-  const hasGalleryMedia = Object.values(film.gallery).some(
-    (items) => items.length > 0,
-  );
 
   const creditColumns = [
     [
@@ -26,11 +23,7 @@ export default function FilmCredits({ film }: Props) {
   ].map((column) => column.filter(([, value]) => value));
 
   return (
-    <section
-      className={`bg-white pb-14 md:pb-16 ${
-        hasGalleryMedia ? "" : "pt-14 md:pt-16"
-      }`}
-    >
+    <section className="bg-white py-14 md:py-16">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
         <div className="mb-7">
           <h2 className="font-[family-name:var(--font-cormorant)] text-[38px] font-medium leading-none md:text-[44px]">

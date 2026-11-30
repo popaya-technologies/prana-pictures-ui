@@ -39,7 +39,7 @@ export default function OurTeam({ members = [] }: OurTeamProps) {
             return (
               <article
                 key={member._id}
-                className={`grid grid-cols-1 gap-10 lg:items-center ${
+                className={`grid grid-cols-1 gap-8 lg:items-center ${
                   mirrored ? "lg:grid-cols-[58%_42%]" : "lg:grid-cols-[42%_58%]"
                 }`}
               >
