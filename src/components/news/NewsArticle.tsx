@@ -79,7 +79,7 @@ export default function NewsArticle({ story, stories = [] }: Props) {
               </span>
             </blockquote>
 
-            <div className="mt-8 max-w-[280px] border-t border-[#d7a05d] pt-3">
+            <div className="mt-8 max-w-[280px] pt-3">
               <NewsActions />
             </div>
           </div>

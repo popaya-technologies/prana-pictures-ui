@@ -26,7 +26,7 @@ export default function NewsActions() {
   }
 
   return (
-    <div className="flex items-center gap-5 border-t border-neutral-200 pt-5 text-sm text-neutral-600">
+    <div className="flex items-center gap-5  pt-3 text-sm text-neutral-600">
       <button
         type="button"
         onClick={shareStory}
