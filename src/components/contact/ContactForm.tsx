@@ -3,14 +3,29 @@
 import { FormEvent, useState, useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { ArrowRight } from "lucide-react";
+import {
+  getCountries,
+  getCountryCallingCode,
+  parsePhoneNumberFromString,
+  type CountryCode,
+} from "libphonenumber-js";
 
 const fieldLimits = {
   name: 50,
-  email: 50,
-  phone: 15,
+  email: 254,
+  phone: 30,
   subject: 200,
   message: 500,
 };
+
+const countryOptions = getCountries()
+  .map((country) => ({
+    country,
+    callingCode: getCountryCallingCode(country),
+  }))
+  .sort((first, second) =>
+    first.country < second.country ? -1 : first.country > second.country ? 1 : 0,
+  );
 
 type ContactResponse = {
   success?: boolean;
@@ -20,6 +35,7 @@ type ContactResponse = {
 
 export default function ContactForm() {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [selectedCountry, setSelectedCountry] = useState<CountryCode>("IN");
   const [message, setMessage] = useState("");
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
@@ -41,6 +57,13 @@ export default function ContactForm() {
       setMessage(`Please enter a value for ${emptyField}.`);
       return;
     }
+
+    const phoneNumber = parsePhoneNumberFromString(fields.phone, selectedCountry);
+    if (!phoneNumber?.isValid()) {
+      setMessage("Please enter a valid phone number for the selected country.");
+      return;
+    }
+    fields.phone = phoneNumber.number;
 
     const apiUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/+$/, "");
     setMessage("");
@@ -65,6 +88,7 @@ export default function ContactForm() {
       }
 
       formElement.reset();
+      setSelectedCountry("IN");
       setMessage(result.message || "Your message was sent.");
     } catch {
       setMessage("Could not reach the contact service. Please try again.");
@@ -130,15 +154,31 @@ export default function ContactForm() {
             Phone
           </label>
 
-          <input
-            id="phone"
-            name="phone"
-            maxLength={fieldLimits.phone}
-            type="tel"
-            required
-            placeholder="Your phone number"
-            className={inputClass}
-          />
+          <div className="grid grid-cols-[minmax(0,150px)_minmax(0,1fr)]">
+            <select
+              aria-label="Phone country code"
+              value={selectedCountry}
+              onChange={(event) => setSelectedCountry(event.target.value as CountryCode)}
+              className="min-h-[52px] min-w-0 border border-r-0 border-neutral-300 bg-white px-3 text-sm outline-none transition-colors focus:border-[#e69a2d]"
+            >
+              {countryOptions.map(({ country, callingCode }) => (
+                <option key={country} value={country}>
+                  {country} (+{callingCode})
+                </option>
+              ))}
+            </select>
+            <input
+              id="phone"
+              name="phone"
+              maxLength={fieldLimits.phone}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel-national"
+              required
+              placeholder="98765 43210"
+              className={inputClass}
+            />
+          </div>
         </div>
 
         <div>
