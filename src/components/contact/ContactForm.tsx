@@ -43,11 +43,6 @@ export default function ContactForm() {
     event.preventDefault();
     const formElement = event.currentTarget;
 
-    if (!captchaToken) {
-      setMessage("Please complete the CAPTCHA before submitting.");
-      return;
-    }
-
     const form = new FormData(formElement);
     const fields = Object.fromEntries(
       Object.keys(fieldLimits).map((field) => [field, String(form.get(field) ?? "").trim()]),
@@ -58,12 +53,22 @@ export default function ContactForm() {
       return;
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+      setMessage("Please enter a valid email address.");
+      return;
+    }
+
     const phoneNumber = parsePhoneNumberFromString(fields.phone, selectedCountry);
     if (!phoneNumber?.isValid()) {
       setMessage("Please enter a valid phone number for the selected country.");
       return;
     }
     fields.phone = phoneNumber.number;
+
+    if (!captchaToken) {
+      setMessage("Please complete the CAPTCHA before submitting.");
+      return;
+    }
 
     const apiUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/+$/, "");
     setMessage("");
