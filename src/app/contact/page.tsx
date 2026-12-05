@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -9,6 +10,11 @@ import { getPageImages } from "@/lib/api/page-images";
 
 // Rendered on each request so image changes in the admin panel show at once.
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Contact Prana Pictures about projects, partnerships and press enquiries.",
+};
 
 export default async function ContactPage() {
   const pageImages = await getPageImages();

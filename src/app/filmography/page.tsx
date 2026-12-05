@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FilmographyHero from "@/components/filmography/FilmographyHero";
@@ -12,6 +13,11 @@ import {
 import { getPageImages } from "@/lib/api/page-images";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Filmography",
+  description: "Explore films and original work from Prana Pictures.",
+};
 
 export default async function FilmographyPage() {
   let films: PublicFilm[] = [];

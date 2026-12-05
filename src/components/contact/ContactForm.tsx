@@ -37,10 +37,13 @@ export default function ContactForm() {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [selectedCountry, setSelectedCountry] = useState<CountryCode>("IN");
   const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) return;
+
     const formElement = event.currentTarget;
 
     const form = new FormData(formElement);
@@ -72,6 +75,7 @@ export default function ContactForm() {
 
     const apiUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/+$/, "");
     setMessage("");
+    setIsSubmitting(true);
 
     try {
       const response = await fetch(`${apiUrl}/api/v1/contact`, {
@@ -100,6 +104,7 @@ export default function ContactForm() {
     } finally {
       recaptchaRef.current?.reset();
       setCaptchaToken(null);
+      setIsSubmitting(false);
     }
   }
 
@@ -156,7 +161,7 @@ export default function ContactForm() {
             htmlFor="phone"
             className="mb-2 block text-sm font-medium text-neutral-800"
           >
-            Phone
+            Phone <span className="text-[#e69a2d]">*</span>
           </label>
 
           <div className="grid grid-cols-[minmax(0,150px)_minmax(0,1fr)]">
@@ -252,9 +257,10 @@ export default function ContactForm() {
       {/* SUBMIT */}
       <button
         type="submit"
-        className="group mt-6 inline-flex min-h-[54px] w-full items-center justify-center gap-3 bg-[#e69a2d] px-8 text-sm font-medium text-white transition-colors duration-300 hover:bg-[#d88b21] sm:w-auto"
+        disabled={isSubmitting}
+        className="group mt-6 inline-flex min-h-[54px] w-full items-center justify-center gap-3 bg-[#e69a2d] px-8 text-sm font-medium text-white transition-colors duration-300 hover:bg-[#d88b21] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
-        Send message
+        {isSubmitting ? "Sending..." : "Send message"}
 
         <ArrowRight
           size={18}

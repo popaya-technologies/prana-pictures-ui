@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -10,6 +11,11 @@ import { getPublicFilms, type PublicFilm } from "@/lib/api/films";
 import { getPageImages } from "@/lib/api/page-images";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: { absolute: "Prana Pictures" },
+  description: "Independent stories for South Asian and global audiences.",
+};
 
 export default async function Home() {
   let films: PublicFilm[] = [];

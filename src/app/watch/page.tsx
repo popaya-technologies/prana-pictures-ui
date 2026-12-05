@@ -12,22 +12,15 @@ import {
 } from "@/lib/api/films";
 
 export const metadata: Metadata = {
-  title: "Watch Our Work | Prana Pictures",
+  title: "Watch Our Work",
   description: "Watch trailers from Prana Pictures.",
 };
 
 export const dynamic = "force-dynamic";
 
 export default async function WatchPage() {
-  // The built-in list is only used when the API is unreachable.
-  let films: Film[] = [];
-
-  try {
-    const apiFilms = await getPublicFilms();
-    films = apiFilms.map((film) => mapPublicFilmToDisplayFilm(film));
-  } catch (error) {
-    console.error("Unable to load films for Watch:", error);
-  }
+  const apiFilms = await getPublicFilms();
+  const films: Film[] = apiFilms.map((film) => mapPublicFilmToDisplayFilm(film));
 
   const filmsWithTrailers = films.filter((film) => film.trailerUrl);
 

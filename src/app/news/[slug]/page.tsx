@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import Header from "@/components/layout/Header";
@@ -9,6 +10,7 @@ import {
   getPublicNews,
   mapPublicNewsToStories,
 } from "@/lib/api/news";
+import { createMetadata } from "@/lib/seo";
 
 type NewsPageProps = {
   params: Promise<{
@@ -18,18 +20,26 @@ type NewsPageProps = {
 
 export const dynamic = "force-dynamic";
 
+async function getStory(slug: string) {
+  const apiNews = await getPublicNews();
+  return mapPublicNewsToStories(apiNews).find((item) => item.slug === slug);
+}
+
+export async function generateMetadata({
+  params,
+}: NewsPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const story = await getStory(slug);
+
+  if (!story) notFound();
+
+  return createMetadata(story.title, story.excerpt);
+}
+
 export default async function NewsStoryPage({ params }: NewsPageProps) {
   const { slug } = await params;
-  // Sample stories only when the API is unreachable; otherwise just the
-  // news saved in the admin panel (old sample links show "not found").
-  let stories: NewsStory[] = [];
-
-  try {
-    const apiNews = await getPublicNews();
-    stories = mapPublicNewsToStories(apiNews);
-  } catch (error) {
-    console.error(`Unable to load news story ${slug}:`, error);
-  }
+  const apiNews = await getPublicNews();
+  const stories: NewsStory[] = mapPublicNewsToStories(apiNews);
 
   const story = stories.find((item) => item.slug === slug);
 

@@ -1,4 +1,5 @@
 import type { Film } from "@/data/films";
+import { sanitizeCmsHtml } from "@/lib/sanitize-html";
 
 type Props = {
   film: Film;
@@ -29,7 +30,7 @@ export default function FilmOverview({ film }: Props) {
             <div
               className="mt-7 max-w-[480px] space-y-4 text-[15px] leading-7 text-neutral-600 md:text-[16px]"
               dangerouslySetInnerHTML={{
-                __html: film.synopsisHtml,
+                __html: sanitizeCmsHtml(film.synopsisHtml),
               }}
             />
           ) : (

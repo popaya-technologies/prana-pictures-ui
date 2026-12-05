@@ -1,4 +1,5 @@
 import type { PublicInformationPage } from "@/lib/api/information";
+import { sanitizeCmsHtml } from "@/lib/sanitize-html";
 
 export default function AdditionalInformation({ pages }: { pages: PublicInformationPage[] }) {
   if (pages.length === 0) return null;
@@ -22,7 +23,9 @@ export default function AdditionalInformation({ pages }: { pages: PublicInformat
               {page.descriptionHtml ? (
                 <div
                   className="prose prose-neutral max-w-none text-[16px] leading-7 text-neutral-700"
-                  dangerouslySetInnerHTML={{ __html: page.descriptionHtml }}
+                  dangerouslySetInnerHTML={{
+                    __html: sanitizeCmsHtml(page.descriptionHtml),
+                  }}
                 />
               ) : (
                 <p className="text-[16px] text-neutral-500">Content will appear here after it is added in the admin panel.</p>

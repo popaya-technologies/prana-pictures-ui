@@ -1,4 +1,5 @@
 import type { PublicInformationPage } from "@/lib/api/information";
+import { sanitizeCmsHtml } from "@/lib/sanitize-html";
 
 type WhoWeAreProps = {
   information?: PublicInformationPage | null;
@@ -24,7 +25,7 @@ export default function WhoWeAre({ information }: WhoWeAreProps) {
             <div
               className="max-w-[360px] space-y-4 text-[16px] leading-7 text-neutral-700"
               dangerouslySetInnerHTML={{
-                __html: information.descriptionHtml,
+                __html: sanitizeCmsHtml(information.descriptionHtml),
               }}
             />
           ) : (
@@ -40,7 +41,9 @@ export default function WhoWeAre({ information }: WhoWeAreProps) {
           {information?.secondaryDescriptionHtml && (
             <div
               className="max-w-[360px] space-y-4 text-[16px] leading-7 text-neutral-700"
-              dangerouslySetInnerHTML={{ __html: information.secondaryDescriptionHtml }}
+              dangerouslySetInnerHTML={{
+                __html: sanitizeCmsHtml(information.secondaryDescriptionHtml),
+              }}
             />
           )}
         </div>

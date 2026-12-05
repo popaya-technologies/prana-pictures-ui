@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { sanitizeCmsHtml } from "@/lib/sanitize-html";
 
 export type PolicySection = {
   title: string;
@@ -94,7 +95,9 @@ export default function PolicyPage({
               {descriptionHtml ? (
                 <article
                   className="space-y-5 text-sm leading-7 text-neutral-600 md:text-[15px]"
-                  dangerouslySetInnerHTML={{ __html: descriptionHtml }}
+                  dangerouslySetInnerHTML={{
+                    __html: sanitizeCmsHtml(descriptionHtml),
+                  }}
                 />
               ) : sections.map((section, index) => (
                 <section

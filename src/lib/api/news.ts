@@ -1,7 +1,7 @@
 import { type NewsCategory, type NewsStory } from "@/data/news";
 
 // Shown for stories without an uploaded image.
-export const NEWS_PLACEHOLDER_IMAGE = "/images/news/placeholder.jpg";
+export const NEWS_PLACEHOLDER_IMAGE = "/images/news/placeholder.webp";
 
 export type PublicNewsItem = {
   _id: string;

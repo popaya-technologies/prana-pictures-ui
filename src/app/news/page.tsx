@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FeaturedNews from "@/components/news/FeaturedNews";
@@ -13,18 +14,15 @@ import { getPageImages } from "@/lib/api/page-images";
 
 export const dynamic = "force-dynamic";
 
-export default async function NewsPage() {
-  // The sample stories in src/data/news.ts are only used when the API is
-  // unreachable. If the API simply has no enabled news, none are shown.
-  let stories: NewsStory[] = [];
-  const pageImagesPromise = getPageImages();
+export const metadata: Metadata = {
+  title: "News",
+  description: "Read the latest festival, award and press news from Prana Pictures.",
+};
 
-  try {
-    const apiNews = await getPublicNews();
-    stories = mapPublicNewsToStories(apiNews);
-  } catch (error) {
-    console.error("Unable to load news:", error);
-  }
+export default async function NewsPage() {
+  const pageImagesPromise = getPageImages();
+  const apiNews = await getPublicNews();
+  const stories: NewsStory[] = mapPublicNewsToStories(apiNews);
   const pageImages = await pageImagesPromise;
 
   return (

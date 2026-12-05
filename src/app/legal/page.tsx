@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PolicyPage, { type PolicySection } from "@/components/policy/PolicyPage";
 import { getPublicInformationBySlug } from "@/lib/api/information";
+import { createMetadata } from "@/lib/seo";
 
 const sections: PolicySection[] = [
   {
@@ -31,6 +33,22 @@ const sections: PolicySection[] = [
 ];
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const fallbackDescription =
+    "Read the Prana Pictures privacy policy and how submitted information is handled.";
+
+  try {
+    const information = await getPublicInformationBySlug("privacy-policy");
+    return createMetadata(
+      information?.title || "Privacy Policy",
+      fallbackDescription,
+      information?.seo,
+    );
+  } catch {
+    return createMetadata("Privacy Policy", fallbackDescription);
+  }
+}
 
 export default async function LegalPage() {
   let information = null;

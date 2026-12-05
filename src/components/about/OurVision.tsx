@@ -1,4 +1,5 @@
 import type { PublicInformationPage } from "@/lib/api/information";
+import { sanitizeCmsHtml } from "@/lib/sanitize-html";
 
 type OurVisionProps = {
   information?: PublicInformationPage | null;
@@ -31,7 +32,7 @@ export default function OurVision({ information }: OurVisionProps) {
               <div
                 className="max-w-[780px] font-[family-name:var(--font-cormorant)] text-[30px] leading-[1.12] font-medium text-white md:text-[38px] lg:text-[46px]"
                 dangerouslySetInnerHTML={{
-                  __html: information.descriptionHtml,
+                  __html: sanitizeCmsHtml(information.descriptionHtml),
                 }}
               />
             ) : (

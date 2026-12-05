@@ -42,6 +42,11 @@ export type PublicFilm = {
   poster?: ApiFilmMedia;
   heroImage?: ApiFilmMedia;
   gallery?: ApiFilmGallery;
+  seo?: {
+    metaTitle?: string;
+    metaDescription?: string;
+    metaKeywords?: string[];
+  };
 };
 
 type FilmsResponse = {

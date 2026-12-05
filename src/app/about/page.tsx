@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import AboutCTA from "@/components/about/AboutCTA";
 import AboutHero from "@/components/about/AboutHero";
 import AdditionalInformation from "@/components/about/AdditionalInformation";
@@ -12,6 +13,11 @@ import { getPageImages } from "@/lib/api/page-images";
 import { getPublicTeamMembers } from "@/lib/api/team";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: "Learn about Prana Pictures, our vision, values and team.",
+};
 
 const NON_ABOUT_SLUGS = new Set(["privacy-policy", "disclaimer"]);
 

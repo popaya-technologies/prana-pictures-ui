@@ -14,7 +14,13 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Prana Pictures",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://prana-pictures-ui.vercel.app",
+  ),
+  title: {
+    default: "Prana Pictures",
+    template: "%s | Prana Pictures",
+  },
   description: "Independent stories. Global audiences.",
 };
 

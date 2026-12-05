@@ -9,13 +9,12 @@ type FilmImagePlaceholderProps = {
 };
 
 export default function FilmImagePlaceholder({
-  title,
   variant = "landscape",
 }: FilmImagePlaceholderProps) {
   return (
     <Image
       src={variant === "poster" ? PLACEHOLDER_IMAGES.filmPoster : PLACEHOLDER_IMAGES.films}
-      alt={`${title} image not uploaded`}
+      alt=""
       fill
       className="object-cover"
       sizes="100vw"

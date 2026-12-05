@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import Header from "@/components/layout/Header";
@@ -14,6 +15,7 @@ import {
   getPublicFilmBySlug,
   mapPublicFilmToDisplayFilm,
 } from "@/lib/api/films";
+import { createMetadata } from "@/lib/seo";
 
 type FilmPageProps = {
   params: Promise<{
@@ -23,22 +25,30 @@ type FilmPageProps = {
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata({
+  params,
+}: FilmPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const film = await getPublicFilmBySlug(slug);
+
+  if (!film) notFound();
+
+  return createMetadata(
+    film.title,
+    film.shortDescription || `Learn about ${film.title} by Prana Pictures.`,
+    film.seo,
+  );
+}
+
 export default async function FilmPage({
   params,
 }: FilmPageProps) {
   const { slug } = await params;
 
-  let apiFilm = null;
-
-  try {
-    apiFilm = await getPublicFilmBySlug(slug);
-  } catch (error) {
-    console.error(`Unable to load film ${slug}:`, error);
-  }
+  const apiFilm = await getPublicFilmBySlug(slug);
 
   // API answered: show exactly what the admin panel has. A disabled or
   // deleted film comes back as 404 → "page not found".
-  // API unreachable: fall back to the built-in copy of the original films.
   const film = apiFilm ? mapPublicFilmToDisplayFilm(apiFilm) : undefined;
 
   if (!film) {

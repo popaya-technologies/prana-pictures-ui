@@ -47,7 +47,21 @@ export default function SelectedFilms({
   const filmCards = films.map(toFilmCard);
 
   if (filmCards.length === 0) {
-    return null;
+    if (!loadFailed) return null;
+
+    return (
+      <section className="bg-white py-10 md:py-12">
+        <div className="mx-auto max-w-[1280px] px-5 md:px-8">
+          <h2 className="font-[family-name:var(--font-cormorant)] text-[38px] leading-none font-medium md:text-[46px]">
+            Work
+          </h2>
+          <div className="mt-4 h-[2px] w-8 bg-[#e69a2d]" />
+          <p className="mt-8 text-sm text-neutral-500">
+            Films could not be loaded. Please try again shortly.
+          </p>
+        </div>
+      </section>
+    );
   }
 
   return (
