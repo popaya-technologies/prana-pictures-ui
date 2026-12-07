@@ -26,7 +26,7 @@ type InformationListResponse = {
 
 function getApiBaseUrl() {
   return (
-    process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"
+    process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001"
   ).replace(/\/+$/, "");
 }
 

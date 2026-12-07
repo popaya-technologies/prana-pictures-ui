@@ -73,7 +73,7 @@ export default function ContactForm() {
       return;
     }
 
-    const apiUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/+$/, "");
+    const apiUrl = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001").replace(/\/+$/, "");
     setMessage("");
     setIsSubmitting(true);
 

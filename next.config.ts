@@ -3,8 +3,8 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
 export default function nextConfig(phase: string): NextConfig {
   const isDevelopment = phase === PHASE_DEVELOPMENT_SERVER;
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-  let apiOrigin = "http://localhost:5000";
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001";
+  let apiOrigin = "http://localhost:5001";
 
   try {
     apiOrigin = new URL(apiUrl).origin;
@@ -20,7 +20,7 @@ export default function nextConfig(phase: string): NextConfig {
     "font-src 'self' data:",
     `connect-src 'self' ${apiOrigin} https://www.google.com https://www.recaptcha.net`,
     "media-src 'self' https://s3.pranapictures.com",
-    "frame-src https://www.google.com https://www.recaptcha.net",
+    "frame-src https://www.google.com https://www.recaptcha.net https://www.youtube-nocookie.com https://player.vimeo.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

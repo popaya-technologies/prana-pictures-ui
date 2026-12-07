@@ -50,11 +50,30 @@ function getTrailerEmbedUrl(trailerUrl?: string) {
   return null;
 }
 
+function getSafeTrailerUrl(trailerUrl?: string) {
+  if (!trailerUrl) {
+    return null;
+  }
+
+  try {
+    const url = new URL(trailerUrl);
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.toString()
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function FilmHero({ film }: Props) {
   const [isTrailerOpen, setIsTrailerOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const trailerEmbedUrl = useMemo(
     () => getTrailerEmbedUrl(film.trailerUrl),
+    [film.trailerUrl],
+  );
+  const trailerUrl = useMemo(
+    () => getSafeTrailerUrl(film.trailerUrl),
     [film.trailerUrl],
   );
 
@@ -115,23 +134,35 @@ export default function FilmHero({ film }: Props) {
             <span>{film.duration}</span>
           </div>
 
-          {trailerEmbedUrl && (
-            <button
-              ref={triggerRef}
-              type="button"
-              onClick={() => setIsTrailerOpen(true)}
-              aria-expanded={isTrailerOpen}
-              className="mt-8 inline-flex items-center gap-4"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e69a2d]">
-                <Play size={17} fill="currentColor" />
-              </span>
+          {trailerUrl &&
+            (trailerEmbedUrl ? (
+              <button
+                ref={triggerRef}
+                type="button"
+                onClick={() => setIsTrailerOpen(true)}
+                aria-expanded={isTrailerOpen}
+                className="mt-8 inline-flex items-center gap-4"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e69a2d]">
+                  <Play size={17} fill="currentColor" />
+                </span>
 
-              <span className="text-xl font-medium">
-                Watch trailer
-              </span>
-            </button>
-          )}
+                <span className="text-xl font-medium">Watch trailer</span>
+              </button>
+            ) : (
+              <a
+                href={trailerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-4"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e69a2d]">
+                  <Play size={17} fill="currentColor" />
+                </span>
+
+                <span className="text-xl font-medium">Watch trailer</span>
+              </a>
+            ))}
         </div>
       </div>
 
