@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import FilmImagePlaceholder from "@/components/films/FilmImagePlaceholder";
-import type { PublicFilm } from "@/lib/api/films";
+import { getPublicFilmYear, type PublicFilm } from "@/lib/api/films";
 
 type FilmCard = {
   title: string;
@@ -22,10 +22,7 @@ type SelectedFilmsProps = {
 };
 
 function toFilmCard(film: PublicFilm): FilmCard {
-  const releaseDate = new Date(film.releaseDate);
-  const year = Number.isNaN(releaseDate.getTime())
-    ? ""
-    : String(releaseDate.getUTCFullYear());
+  const year = getPublicFilmYear(film.releaseDate);
 
   return {
     title: film.title,

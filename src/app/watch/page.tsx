@@ -82,7 +82,7 @@ export default async function WatchPage() {
                       {film.title}
                     </h2>
                     <p className="mt-2 text-sm text-neutral-500">
-                      {film.year} · {film.type}
+                      {[film.year, film.type].filter(Boolean).join(" · ")}
                     </p>
                   </div>
                   <span className="shrink-0 text-sm font-medium text-[#b97920]">

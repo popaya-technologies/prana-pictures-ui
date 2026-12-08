@@ -6,7 +6,7 @@ import FilmImagePlaceholder from "@/components/films/FilmImagePlaceholder";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { PublicFilm } from "@/lib/api/films";
+import { getPublicFilmYear, type PublicFilm } from "@/lib/api/films";
 
 type Filter = "all" | "feature" | "short" | "series";
 
@@ -56,10 +56,7 @@ function getCategories(genres: string[]): Filter[] {
 }
 
 function createFilmCard(film: PublicFilm): FilmCard {
-  const releaseDate = new Date(film.releaseDate);
-  const year = Number.isNaN(releaseDate.getTime())
-    ? ""
-    : String(releaseDate.getUTCFullYear());
+  const year = getPublicFilmYear(film.releaseDate);
 
   return {
     title: film.title,

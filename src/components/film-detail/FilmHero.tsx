@@ -127,8 +127,12 @@ export default function FilmHero({ film }: Props) {
           </h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/90">
-            <span>{film.year}</span>
-            <span>•</span>
+            {film.year && (
+              <>
+                <span>{film.year}</span>
+                <span>•</span>
+              </>
+            )}
             <span>{film.type}</span>
             <span>•</span>
             <span>{film.duration}</span>

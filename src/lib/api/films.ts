@@ -34,7 +34,7 @@ export type PublicFilm = {
   producedBy?: string;
   language?: string;
   basedOn?: string;
-  releaseDate: string;
+  releaseDate?: string;
   runtimeMinutes: number;
   imdbUrl?: string;
   letterboxdUrl?: string;
@@ -139,11 +139,17 @@ function mapGallery(apiGallery: ApiFilmGallery | undefined): FilmGallery {
  * saved in the admin panel: nothing is filled in from the built-in copy in
  * src/data/films.ts (that copy is only used when the API is unreachable).
  */
-export function mapPublicFilmToDisplayFilm(film: PublicFilm): Film {
-  const releaseDate = new Date(film.releaseDate);
-  const year = Number.isNaN(releaseDate.getTime())
+export function getPublicFilmYear(releaseDateValue?: string) {
+  if (!releaseDateValue) return "";
+
+  const releaseDate = new Date(releaseDateValue);
+  return Number.isNaN(releaseDate.getTime())
     ? ""
     : String(releaseDate.getUTCFullYear());
+}
+
+export function mapPublicFilmToDisplayFilm(film: PublicFilm): Film {
+  const year = getPublicFilmYear(film.releaseDate);
 
   return {
     slug: film.slug,
