@@ -83,24 +83,39 @@ export default function FilmGallery({ film }: Props) {
             activeTab === "stills" && media.length >= 5 ? (
               <div
                 key={activeTab}
-                className="grid animate-[galleryFade_350ms_ease-out] grid-cols-1 gap-3 overflow-hidden lg:aspect-[3/1] lg:grid-cols-2"
+                className="animate-[galleryFade_350ms_ease-out]"
               >
-                <MediaCard
-                  item={media[0]}
-                  className="aspect-[1.5/1] lg:aspect-auto"
-                  sizes="(max-width: 1023px) 100vw, 50vw"
-                  priority
-                />
-                <div className="grid grid-cols-2 gap-3 lg:grid-rows-2">
-                  {media.slice(1, 5).map((item, index) => (
-                    <MediaCard
-                      key={`stills-${index}-${item.src}`}
-                      item={item}
-                      className="aspect-[1.5/1] lg:aspect-auto"
-                      sizes="(max-width: 1023px) 50vw, 25vw"
-                    />
-                  ))}
+                <div className="grid grid-cols-1 gap-3 overflow-hidden lg:aspect-[3/1] lg:grid-cols-2">
+                  <MediaCard
+                    item={media[0]}
+                    className="aspect-[1.5/1] lg:aspect-auto"
+                    sizes="(max-width: 1023px) 100vw, 50vw"
+                    priority
+                  />
+                  <div className="grid grid-cols-2 gap-3 lg:grid-rows-2">
+                    {media.slice(1, 5).map((item, index) => (
+                      <MediaCard
+                        key={`stills-featured-${index}-${item.src}`}
+                        item={item}
+                        className="aspect-[1.5/1] lg:aspect-auto"
+                        sizes="(max-width: 1023px) 50vw, 25vw"
+                      />
+                    ))}
+                  </div>
                 </div>
+
+                {media.length > 5 && (
+                  <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {media.slice(5).map((item, index) => (
+                      <MediaCard
+                        key={`stills-more-${index}-${item.src}`}
+                        item={item}
+                        className="aspect-video"
+                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             ) : (
               <div
