@@ -1,6 +1,7 @@
 ﻿export type FilmMedia = {
   type: "image" | "video";
   src: string;
+  embedUrl?: string;
   thumbnail?: string;
   alt?: string;
 };

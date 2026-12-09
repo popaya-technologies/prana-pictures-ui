@@ -80,7 +80,7 @@ export default function FilmGallery({ film }: Props) {
           className="overflow-hidden"
         >
           {media.length > 0 ? (
-            activeTab === "stills" && media.length >= 5 ? (
+            media.length >= 5 ? (
               <div
                 key={activeTab}
                 className="animate-[galleryFade_350ms_ease-out]"
@@ -95,7 +95,7 @@ export default function FilmGallery({ film }: Props) {
                   <div className="grid grid-cols-2 gap-3 lg:grid-rows-2">
                     {media.slice(1, 5).map((item, index) => (
                       <MediaCard
-                        key={`stills-featured-${index}-${item.src}`}
+                        key={`${activeTab}-featured-${index}-${item.src}`}
                         item={item}
                         className="aspect-[1.5/1] lg:aspect-auto"
                         sizes="(max-width: 1023px) 50vw, 25vw"
@@ -108,7 +108,7 @@ export default function FilmGallery({ film }: Props) {
                   <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {media.slice(5).map((item, index) => (
                       <MediaCard
-                        key={`stills-more-${index}-${item.src}`}
+                        key={`${activeTab}-more-${index}-${item.src}`}
                         item={item}
                         className="aspect-video"
                         sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
@@ -158,17 +158,28 @@ function MediaCard({
   if (item.type === "video") {
     return (
       <div className={`relative overflow-hidden bg-black ${className}`}>
-        <video
-          controls
-          preload="metadata"
-          poster={item.thumbnail}
-          aria-label={item.alt ?? "Film gallery video"}
-          className="h-full w-full object-cover"
-        >
-          <source src={item.src} type="video/mp4" />
+        {item.embedUrl ? (
+          <iframe
+            src={item.embedUrl}
+            title={item.alt ?? "Film gallery video"}
+            className="h-full w-full border-0"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : (
+          <video
+            controls
+            preload="metadata"
+            poster={item.thumbnail}
+            aria-label={item.alt ?? "Film gallery video"}
+            className="h-full w-full object-cover"
+          >
+            <source src={item.src} />
 
-          Your browser does not support the video tag.
-        </video>
+            Your browser does not support the video tag.
+          </video>
+        )}
       </div>
     );
   }

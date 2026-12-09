@@ -7,63 +7,11 @@ import { Play, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { Film } from "@/data/films";
+import { getSafeTrailerUrl, getTrailerEmbedUrl } from "@/lib/trailers";
 
 type Props = {
   film: Film;
 };
-
-function getTrailerEmbedUrl(trailerUrl?: string) {
-  if (!trailerUrl) {
-    return null;
-  }
-
-  try {
-    const url = new URL(trailerUrl);
-
-    if (url.hostname === "vimeo.com" || url.hostname === "www.vimeo.com") {
-      const videoId = url.pathname.split("/").filter(Boolean)[0];
-
-      return videoId && /^\d+$/.test(videoId)
-        ? `https://player.vimeo.com/video/${videoId}?autoplay=1&title=0&byline=0&portrait=0`
-        : null;
-    }
-
-    if (url.hostname === "youtube.com" || url.hostname === "www.youtube.com") {
-      const videoId = url.searchParams.get("v");
-
-      return videoId
-        ? `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`
-        : null;
-    }
-
-    if (url.hostname === "youtu.be") {
-      const videoId = url.pathname.split("/").filter(Boolean)[0];
-
-      return videoId
-        ? `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`
-        : null;
-    }
-  } catch {
-    return null;
-  }
-
-  return null;
-}
-
-function getSafeTrailerUrl(trailerUrl?: string) {
-  if (!trailerUrl) {
-    return null;
-  }
-
-  try {
-    const url = new URL(trailerUrl);
-    return url.protocol === "http:" || url.protocol === "https:"
-      ? url.toString()
-      : null;
-  } catch {
-    return null;
-  }
-}
 
 export default function FilmHero({ film }: Props) {
   const [isTrailerOpen, setIsTrailerOpen] = useState(false);
@@ -145,7 +93,7 @@ export default function FilmHero({ film }: Props) {
                 type="button"
                 onClick={() => setIsTrailerOpen(true)}
                 aria-expanded={isTrailerOpen}
-                className="mt-8 inline-flex items-center gap-4"
+                className="mt-8 inline-flex cursor-pointer items-center gap-4"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e69a2d]">
                   <Play size={17} fill="currentColor" />
@@ -158,7 +106,7 @@ export default function FilmHero({ film }: Props) {
                 href={trailerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-4"
+                className="mt-8 inline-flex cursor-pointer items-center gap-4"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e69a2d]">
                   <Play size={17} fill="currentColor" />

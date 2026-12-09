@@ -3,10 +3,12 @@ import type {
   FilmGallery,
   FilmMedia,
 } from "@/data/films";
+import { getTrailerEmbedUrl } from "@/lib/trailers";
 
 export type ApiFilmMedia = {
   type?: "image" | "video";
-  objectKey: string;
+  objectKey?: string;
+  videoUrl?: string;
   thumbnailObjectKey?: string;
   alt?: string;
   url: string;
@@ -118,19 +120,28 @@ export async function getPublicFilmBySlug(slug: string) {
 }
 
 function mapMedia(media: ApiFilmMedia): FilmMedia {
+  const type = media.type ?? "image";
   return {
-    type: media.type ?? "image",
+    type,
     src: media.url,
+    ...(type === "video"
+      ? { embedUrl: getTrailerEmbedUrl(media.videoUrl ?? media.url) ?? undefined }
+      : {}),
     thumbnail: media.thumbnailUrl,
     alt: media.alt,
   };
 }
 
 function mapGallery(apiGallery: ApiFilmGallery | undefined): FilmGallery {
+  const videoFirst = (items: ApiFilmMedia[]) =>
+    [...items].sort((left, right) =>
+      left.type === "video" ? -1 : right.type === "video" ? 1 : 0,
+    );
+
   return {
-    stills: (apiGallery?.stills ?? []).map(mapMedia),
-    bts: (apiGallery?.bts ?? []).map(mapMedia),
-    events: (apiGallery?.events ?? []).map(mapMedia),
+    stills: videoFirst(apiGallery?.stills ?? []).map(mapMedia),
+    bts: videoFirst(apiGallery?.bts ?? []).map(mapMedia),
+    events: videoFirst(apiGallery?.events ?? []).map(mapMedia),
   };
 }
 

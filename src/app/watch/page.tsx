@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Play } from "lucide-react";
 
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import WatchTrailerGrid from "@/components/watch/WatchTrailerGrid";
 import type { Film } from "@/data/films";
-import FilmImagePlaceholder from "@/components/films/FilmImagePlaceholder";
 import {
   getPublicFilms,
   mapPublicFilmToDisplayFilm,
@@ -21,7 +19,6 @@ export const dynamic = "force-dynamic";
 export default async function WatchPage() {
   const apiFilms = await getPublicFilms();
   const films: Film[] = apiFilms.map((film) => mapPublicFilmToDisplayFilm(film));
-
   const filmsWithTrailers = films.filter((film) => film.trailerUrl);
 
   return (
@@ -45,53 +42,7 @@ export default async function WatchPage() {
         </section>
 
         <section className="bg-white px-5 py-14 md:px-8 md:py-20">
-          <div className="mx-auto grid max-w-[1280px] gap-x-8 gap-y-12 md:grid-cols-2">
-            {filmsWithTrailers.map((film) => (
-              <a
-                key={film.slug}
-                href={film.trailerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-                aria-label={`Watch the ${film.title} trailer`}
-              >
-                <div className="relative aspect-video overflow-hidden bg-neutral-900">
-                  {film.heroImage ? (
-                    <Image
-                      src={film.heroImage}
-                      alt={`${film.title} trailer`}
-                      fill
-                      unoptimized={film.heroImage.startsWith(
-                        "https://s3.pranapictures.com/",
-                      )}
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <FilmImagePlaceholder title={film.title} />
-                  )}
-                  <div className="absolute inset-0 bg-black/30 transition-colors duration-300 group-hover:bg-black/20" />
-                  <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#d99a2b] text-white shadow-lg transition-transform duration-300 group-hover:scale-110">
-                    <Play size={23} className="ml-1" fill="currentColor" />
-                  </span>
-                </div>
-
-                <div className="mt-5 flex items-end justify-between gap-5 border-b border-neutral-200 pb-5">
-                  <div>
-                    <h2 className="font-[family-name:var(--font-cormorant)] text-3xl font-medium leading-none text-neutral-950 md:text-4xl">
-                      {film.title}
-                    </h2>
-                    <p className="mt-2 text-sm text-neutral-500">
-                      {[film.year, film.type].filter(Boolean).join(" · ")}
-                    </p>
-                  </div>
-                  <span className="shrink-0 text-sm font-medium text-[#b97920]">
-                    Watch trailer
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
+          <WatchTrailerGrid films={filmsWithTrailers} />
         </section>
       </main>
 

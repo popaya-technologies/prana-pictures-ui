@@ -19,7 +19,7 @@ export default function nextConfig(phase: string): NextConfig {
     "img-src 'self' data: blob: https://s3.pranapictures.com https://www.google.com https://www.gstatic.com",
     "font-src 'self' data:",
     `connect-src 'self' ${apiOrigin} https://www.google.com https://www.recaptcha.net`,
-    "media-src 'self' https://s3.pranapictures.com",
+    "media-src 'self' https:",
     "frame-src https://www.google.com https://www.recaptcha.net https://www.youtube-nocookie.com https://player.vimeo.com",
     "object-src 'none'",
     "base-uri 'self'",
