@@ -155,7 +155,39 @@ function MediaCard({
   sizes: string;
   priority?: boolean;
 }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+
   if (item.type === "video") {
+    if (!isPlaying) {
+      return (
+        <button
+          type="button"
+          onClick={() => setIsPlaying(true)}
+          aria-label={`Play ${item.alt ?? "film gallery video"}`}
+          className={`group relative overflow-hidden bg-black ${className}`}
+        >
+          {item.thumbnail && (
+            <Image
+              src={item.thumbnail}
+              alt={item.alt ?? "Film gallery video thumbnail"}
+              fill
+              priority={priority}
+              unoptimized={item.thumbnail.startsWith(
+                "https://s3.pranapictures.com/",
+              )}
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              sizes={sizes}
+            />
+          )}
+
+          <span className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/30" />
+          <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-black/45 text-white shadow-lg backdrop-blur-sm transition-transform group-hover:scale-105">
+            <span className="ml-1 block h-0 w-0 border-y-[9px] border-l-[15px] border-y-transparent border-l-white" />
+          </span>
+        </button>
+      );
+    }
+
     return (
       <div className={`relative overflow-hidden bg-black ${className}`}>
         {item.embedUrl ? (
@@ -170,6 +202,7 @@ function MediaCard({
         ) : (
           <video
             controls
+            autoPlay
             preload="metadata"
             poster={item.thumbnail}
             aria-label={item.alt ?? "Film gallery video"}
