@@ -52,6 +52,7 @@ export default function Header() {
             Filmography
           </Link>
 
+          {/* News navigation is temporarily hidden.
           <Link
             href="/news"
             aria-current={isActive("/news") ? "page" : undefined}
@@ -59,6 +60,7 @@ export default function Header() {
           >
             News
           </Link>
+          */}
 
           <Link
             href="/about"
@@ -109,9 +111,11 @@ export default function Header() {
             Filmography
           </Link>
 
+          {/* News navigation is temporarily hidden.
           <Link href="/news" onClick={() => setMenuOpen(false)} className={isActive("/news") ? "font-medium text-[#d88b21]" : "text-neutral-700"}>
             News
           </Link>
+          */}
 
           <Link href="/about" onClick={() => setMenuOpen(false)} className={isActive("/about") ? "font-medium text-[#d88b21]" : "text-neutral-700"}>
             About

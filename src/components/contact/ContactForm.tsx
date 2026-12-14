@@ -13,7 +13,7 @@ import {
 const fieldLimits = {
   name: 50,
   email: 254,
-  phone: 30,
+  phone: 15,
   subject: 200,
   message: 500,
 };
@@ -182,10 +182,17 @@ export default function ContactForm() {
               name="phone"
               maxLength={fieldLimits.phone}
               type="tel"
-              inputMode="tel"
+              inputMode="numeric"
+              pattern="[0-9]*"
               autoComplete="tel-national"
               required
-              placeholder="98765 43210"
+              placeholder="9876543210"
+              onInput={(event) => {
+                event.currentTarget.value = event.currentTarget.value.replace(
+                  /\D/g,
+                  "",
+                );
+              }}
               className={inputClass}
             />
           </div>

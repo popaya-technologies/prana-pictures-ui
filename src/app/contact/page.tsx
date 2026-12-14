@@ -25,7 +25,7 @@ export default async function ContactPage() {
 
       <main>
         <ContactHero image={pageImages.contact.hero} />
-        <ContactSection />
+        <ContactSection details={pageImages.contact} />
         <ContactStory image={pageImages.contact.story} />
         <ContactNotice />
       </main>

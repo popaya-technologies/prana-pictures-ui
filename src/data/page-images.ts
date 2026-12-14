@@ -39,6 +39,8 @@ export const defaultPageImages = {
   contact: {
     hero: placeholder(PLACEHOLDER_IMAGES.contact),
     story: placeholder(PLACEHOLDER_IMAGES.contact),
+    email: "inquiries@pranapictures.com",
+    phone: "+91 98312 81789",
   },
   filmography: {
     hero: placeholder(PLACEHOLDER_IMAGES.films),

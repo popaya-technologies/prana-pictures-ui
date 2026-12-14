@@ -1,7 +1,16 @@
 import { Mail, Phone, Clock3 } from "lucide-react";
 import ContactForm from "./ContactForm";
 
-export default function ContactSection() {
+type ContactSectionProps = {
+  details: {
+    email: string;
+    phone: string;
+  };
+};
+
+export default function ContactSection({ details }: ContactSectionProps) {
+  const phoneHref = details.phone.replace(/[^+\d]/g, "");
+
   return (
     <section className="border-t border-neutral-200 bg-[#f7f5f0] py-16 md:py-20">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
@@ -41,10 +50,10 @@ export default function ContactSection() {
                   </p>
 
                   <a
-                    href="mailto:inquiries@pranapictures.com"
+                    href={`mailto:${details.email}`}
                     className="mt-1 block text-sm text-white transition-colors hover:text-[#e69a2d]"
                   >
-                    inquiries@pranapictures.com
+                    {details.email}
                   </a>
                 </div>
               </div>
@@ -63,10 +72,10 @@ export default function ContactSection() {
                   </p>
 
                   <a
-                    href="tel:+919831281789"
+                    href={`tel:${phoneHref}`}
                     className="mt-1 block text-sm text-white transition-colors hover:text-[#e69a2d]"
                   >
-                    +91 98312 81789
+                    {details.phone}
                   </a>
                 </div>
               </div>
