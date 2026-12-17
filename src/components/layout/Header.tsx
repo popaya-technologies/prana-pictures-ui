@@ -20,19 +20,24 @@ export default function Header() {
         <Link
           href="/"
           aria-label="Prana Pictures home"
-          className="flex shrink-0 items-center gap-3"
+          className="flex shrink-0 items-center"
         >
           <Image
-            src="/images/brand/prana-lotus.png"
+            src="/images/brand/prana-lotus.webp"
             alt=""
             width={1430}
             height={675}
             priority
             className="h-auto w-[62px] object-contain md:w-[100px]"
           />
-          <span className="font-[family-name:var(--font-cormorant)] text-[17px] font-semibold tracking-[0.13em] text-neutral-900 sm:text-[18px] md:text-[18px] md:tracking-[0.15em]">
-            PRANA PICTURES
-          </span>
+          <Image
+            src="/images/brand/prana-text.webp"
+            alt="Prana Pictures"
+            width={17040}
+            height={2735}
+            priority
+            className="h-auto w-[145px] object-contain sm:w-[165px] md:w-[175px]"
+          />
         </Link>
 
         <nav className="hidden items-center gap-4 min-[801px]:flex min-[950px]:gap-6 xl:gap-9">

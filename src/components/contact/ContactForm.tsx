@@ -9,6 +9,7 @@ import {
   parsePhoneNumberFromString,
   type CountryCode,
 } from "libphonenumber-js";
+import { stripScriptTags } from "@/lib/input-safety";
 
 const fieldLimits = {
   name: 50,
@@ -112,7 +113,15 @@ export default function ContactForm() {
     "min-h-[52px] w-full border border-neutral-300 bg-white px-4 text-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-[#e69a2d]";
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form
+      onSubmit={handleSubmit}
+      onInput={(event) => {
+        const target = event.target;
+        if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+          target.value = stripScriptTags(target.value);
+        }
+      }}
+    >
       {/* NAME + EMAIL */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <div>

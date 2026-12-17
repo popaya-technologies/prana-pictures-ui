@@ -128,12 +128,6 @@ export default function PolicyPage({
                   {relatedTitle}
                 </Link>
               </div>
-
-              {!descriptionHtml && (
-                <p className="mt-5 text-xs leading-5 text-neutral-500">
-                  Draft for review. Have the final wording approved before publishing.
-                </p>
-              )}
             </div>
           </div>
         </div>
