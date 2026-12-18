@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_rethrow } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PolicyPage, { type PolicySection } from "@/components/policy/PolicyPage";
@@ -32,8 +33,6 @@ const sections: PolicySection[] = [
   },
 ];
 
-export const dynamic = "force-dynamic";
-
 export async function generateMetadata(): Promise<Metadata> {
   const fallbackDescription =
     "Review the terms and limitations that apply when using the Prana Pictures website.";
@@ -45,7 +44,8 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackDescription,
       information?.seo,
     );
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return createMetadata("Disclaimer", fallbackDescription);
   }
 }
@@ -56,6 +56,7 @@ export default async function DisclaimerPage() {
   try {
     information = await getPublicInformationBySlug("disclaimer");
   } catch (error) {
+    unstable_rethrow(error);
     console.error("Unable to load Disclaimer:", error);
   }
 

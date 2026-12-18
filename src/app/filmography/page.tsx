@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_rethrow } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FilmographyHero from "@/components/filmography/FilmographyHero";
@@ -11,8 +12,6 @@ import {
   type PublicFilm,
 } from "@/lib/api/films";
 import { getPageImages } from "@/lib/api/page-images";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Filmography",
@@ -27,6 +26,7 @@ export default async function FilmographyPage() {
   try {
     films = await getPublicFilms();
   } catch (error) {
+    unstable_rethrow(error);
     loadFailed = true;
     console.error("Unable to load films:", error);
   }

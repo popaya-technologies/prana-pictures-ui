@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_rethrow } from "next/navigation";
 import AboutCTA from "@/components/about/AboutCTA";
 import AboutHero from "@/components/about/AboutHero";
 import AdditionalInformation from "@/components/about/AdditionalInformation";
@@ -11,8 +12,6 @@ import Header from "@/components/layout/Header";
 import { getPublicInformationList } from "@/lib/api/information";
 import { getPageImages } from "@/lib/api/page-images";
 import { getPublicTeamMembers } from "@/lib/api/team";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About",
@@ -36,9 +35,11 @@ export default async function AboutPage() {
   const pageImages = await pageImagesPromise;
 
   if (informationResult.status === "rejected") {
+    unstable_rethrow(informationResult.reason);
     console.error("Unable to load About information:", informationResult.reason);
   }
   if (teamResult.status === "rejected") {
+    unstable_rethrow(teamResult.reason);
     console.error("Unable to load team members:", teamResult.reason);
   }
 

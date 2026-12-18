@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import {
   defaultPageImages,
   type PageImages,
@@ -103,6 +104,7 @@ export async function getPageImages(): Promise<PageImages> {
       },
     };
   } catch (error) {
+    unstable_rethrow(error);
     // Not fatal: the page still renders with the default images. A warning
     // (not an error) so Next.js dev mode doesn't show the red error overlay.
     console.warn(

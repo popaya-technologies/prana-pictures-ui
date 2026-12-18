@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_rethrow } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -9,8 +10,6 @@ import AwardsStrip from "@/components/home/AwardsStrip";
 import ContactCTA from "@/components/home/ContactCTA";
 import { getPublicFilms, type PublicFilm } from "@/lib/api/films";
 import { getPageImages } from "@/lib/api/page-images";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: { absolute: "Prana Pictures" },
@@ -24,7 +23,10 @@ export default async function Home() {
   const [filmsResult, pageImages] = await Promise.all([
     getPublicFilms().then(
       (value) => ({ ok: true as const, value }),
-      (error: unknown) => ({ ok: false as const, error }),
+      (error: unknown) => {
+        unstable_rethrow(error);
+        return { ok: false as const, error };
+      },
     ),
     getPageImages(),
   ]);

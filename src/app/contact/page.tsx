@@ -9,8 +9,6 @@ import ContactNotice from "@/components/contact/ContactNotice";
 import { getPageImages } from "@/lib/api/page-images";
 
 // Rendered on each request so image changes in the admin panel show at once.
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Contact",
   description: "Contact Prana Pictures about projects, partnerships and press enquiries.",

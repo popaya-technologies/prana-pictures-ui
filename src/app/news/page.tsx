@@ -12,8 +12,6 @@ import {
 } from "@/lib/api/news";
 import { getPageImages } from "@/lib/api/page-images";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "News",
   description: "Read the latest festival, award and press news from Prana Pictures.",

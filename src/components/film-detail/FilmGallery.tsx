@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { Film, FilmMedia } from "@/data/films";
 
@@ -19,6 +19,19 @@ const tabs: { label: string; value: Tab }[] = [
 
 export default function FilmGallery({ film }: Props) {
   const [activeTab, setActiveTab] = useState<Tab>("stills");
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      (["bts", "events"] as const).forEach((tab) => {
+        film.gallery[tab].slice(0, 5).forEach((item) => {
+          const src = item.type === "video" ? item.thumbnail : item.src;
+          if (src) new window.Image().src = src;
+        });
+      });
+    }, 500);
+
+    return () => window.clearTimeout(timer);
+  }, [film.gallery]);
 
   const hasGalleryMedia = Object.values(film.gallery).some(
     (items) => items.length > 0,
@@ -156,6 +169,7 @@ function MediaCard({
   priority?: boolean;
 }) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
 
   if (item.type === "video") {
     if (!isPlaying) {
@@ -167,17 +181,21 @@ function MediaCard({
           className={`group relative overflow-hidden bg-black ${className}`}
         >
           {item.thumbnail && (
-            <Image
-              src={item.thumbnail}
-              alt={item.alt ?? "Film gallery video thumbnail"}
-              fill
-              priority={priority}
-              unoptimized={item.thumbnail.startsWith(
-                "https://s3.pranapictures.com/",
-              )}
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-              sizes={sizes}
-            />
+            <>
+              {!isImageLoaded && <LoadingPlaceholder />}
+              <Image
+                src={item.thumbnail}
+                alt={item.alt ?? "Film gallery video thumbnail"}
+                fill
+                priority={priority}
+                unoptimized={item.thumbnail.startsWith(
+                  "https://s3.pranapictures.com/",
+                )}
+                onLoad={() => setIsImageLoaded(true)}
+                className={`object-cover transition-[opacity,transform] duration-700 group-hover:scale-105 ${isImageLoaded ? "opacity-100" : "opacity-0"}`}
+                sizes={sizes}
+              />
+            </>
           )}
 
           <span className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/30" />
@@ -219,6 +237,7 @@ function MediaCard({
 
   return (
     <div className={`group relative overflow-hidden bg-neutral-100 ${className}`}>
+      {!isImageLoaded && <LoadingPlaceholder />}
       <Image
         src={item.src}
         alt={item.alt ?? "Film gallery image"}
@@ -227,9 +246,19 @@ function MediaCard({
         unoptimized={item.src.startsWith(
           "https://s3.pranapictures.com/",
         )}
-        className="object-cover transition-transform duration-700 group-hover:scale-105"
+        onLoad={() => setIsImageLoaded(true)}
+        className={`object-cover transition-[opacity,transform] duration-700 group-hover:scale-105 ${isImageLoaded ? "opacity-100" : "opacity-0"}`}
         sizes={sizes}
       />
     </div>
+  );
+}
+
+function LoadingPlaceholder() {
+  return (
+    <span
+      aria-hidden
+      className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#f3efe7] via-[#e8e0d2] to-[#f6f3ed]"
+    />
   );
 }

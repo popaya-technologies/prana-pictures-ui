@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_rethrow } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PolicyPage, { type PolicySection } from "@/components/policy/PolicyPage";
@@ -32,8 +33,6 @@ const sections: PolicySection[] = [
   },
 ];
 
-export const dynamic = "force-dynamic";
-
 export async function generateMetadata(): Promise<Metadata> {
   const fallbackDescription =
     "Read the Prana Pictures privacy policy and how submitted information is handled.";
@@ -45,7 +44,8 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackDescription,
       information?.seo,
     );
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return createMetadata("Privacy Policy", fallbackDescription);
   }
 }
@@ -56,6 +56,7 @@ export default async function LegalPage() {
   try {
     information = await getPublicInformationBySlug("privacy-policy");
   } catch (error) {
+    unstable_rethrow(error);
     console.error("Unable to load Privacy Policy:", error);
   }
 

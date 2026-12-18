@@ -14,8 +14,6 @@ export const metadata: Metadata = {
   description: "Watch trailers from Prana Pictures.",
 };
 
-export const dynamic = "force-dynamic";
-
 export default async function WatchPage() {
   const apiFilms = await getPublicFilms();
   const films: Film[] = apiFilms.map((film) => mapPublicFilmToDisplayFilm(film));

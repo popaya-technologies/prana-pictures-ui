@@ -18,8 +18,6 @@ type NewsPageProps = {
   }>;
 };
 
-export const dynamic = "force-dynamic";
-
 async function getStory(slug: string) {
   const apiNews = await getPublicNews();
   return mapPublicNewsToStories(apiNews).find((item) => item.slug === slug);

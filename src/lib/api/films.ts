@@ -23,6 +23,7 @@ export type ApiFilmGallery = {
 
 export type PublicFilm = {
   _id: string;
+  updatedAt?: string;
   isFeatured: boolean;
   title: string;
   slug: string;
